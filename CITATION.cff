@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these research notes or benchmark results, please cite the work you used as below."
+title: "Tensorust Research: research notes and benchmark results"
+authors:
+  - name: "Tensorust LLC"
+url: "https://research.tensorust.com/"
+repository-code: "https://github.com/tensorust-ai/tensorust-research"
+license: CC-BY-4.0
+preferred-citation:
+  type: report
+  title: "Who is covered through ownership? OFAC 50 Percent Rule and BIS Affiliates Rule coverage in a joined US list graph"
+  authors:
+    - name: "Tensorust LLC"
+  institution:
+    name: "Tensorust LLC"
+  year: 2026
+  month: 12
+  version: "data-2026-12-14"
+  doi: "10.5281/zenodo.25208433"
+  url: "https://research.tensorust.com/sanctions-ownership/"
+  license: CC-BY-4.0
+references:
+  - type: dataset
+    title: "throng LiveCodeBench v6 AtCoder cost-ladder head-to-head"
+    authors:
+      - name: "Tensorust LLC"
+    year: 2026
+    doi: "10.5281/zenodo.25208437"
+    url: "https://research.tensorust.com/throng-lcb/"
+    license: CC-BY-4.0

@@ -30,7 +30,7 @@ LISTS = {"US_DOD_1260H": "DoD Chinese Military Companies (Section 1260H)", "US_D
 share = g["links_with_stated_share"] / g["ownership_links"] * 100
 title = "Who is covered through ownership? OFAC 50 Percent Rule and BIS Affiliates Rule coverage in a joined US list graph"
 desc = f"Aggregate statistics on companies covered through ownership under the OFAC 50 Percent Rule and the BIS Affiliates Rule: {o['covered_not_listed']} unlisted companies covered under OFAC's rule, only {share:.0f}% of ownership links state a share. Method and figures."
-CIT = f"Tensorust Research (2026). {title}. Version {A['as_of_release']}. https://research.tensorust.com/sanctions-ownership/"
+CIT = f"Tensorust Research (2026). {title}. Version {A['as_of_release']}. Zenodo. https://doi.org/10.5281/zenodo.25208433"
 body = f"""<h1>{e(title)}</h1>
 <p class="mut" style="font-family:system-ui">Research note, December 14 2026. Data release {e(A['as_of_release'])}. <a href="aggregates.json">Figures as JSON</a>.</p>
 <h2>Summary</h2>
@@ -86,7 +86,7 @@ TD = f"30 LiveCodeBench v6 AtCoder tasks, four arms: Claude Code + Haiku solved 
 rowsS = [(e(s["arm"]), f"{s['solved']}/{s['n']}", f"{s['wilson95'][0]*100:.0f}-{s['wilson95'][1]*100:.0f}%", f"{s['false_done']} of {s['answered']}", f"${s['cost_usd_per_task']:.4f}", f"${s['cost_usd_per_solved']:.4f}", f"{s['latency_p50_s']}", f"{s['tokens_per_task']:,}") for s in S["summary"]]
 rowsP = [(e(p["a"]), e(p["b"]), p["a_only"], p["b_only"], p["sign_test_p"]) for p in S["paired"]]
 TB = f"""<h1>{e(TT)}</h1>
-<p class="mut" style="font-family:system-ui">Benchmark results, December 14 2026. throng {e(M['throng_version'])}, suite {e(M['suite'])} (blake3 <code>{e(M['suite_hash'][:16])}</code>). <a href="summary.json">Summary JSON</a> &middot; <a href="results.jsonl">Per-task results with answers</a> &middot; <a href="https://huggingface.co/datasets/tensorust/throng-lcb-v6-cost-ladder">Hugging Face</a>.</p>
+<p class="mut" style="font-family:system-ui">Benchmark results, December 14 2026. throng {e(M['throng_version'])}, suite {e(M['suite'])} (blake3 <code>{e(M['suite_hash'][:16])}</code>). <a href="summary.json">Summary JSON</a> &middot; <a href="results.jsonl">Per-task results with answers</a> &middot; <a href="https://huggingface.co/datasets/tensorust/throng-lcb-v6-cost-ladder">Hugging Face</a> &middot; DOI <a href="https://doi.org/10.5281/zenodo.25208437">10.5281/zenodo.25208437</a>.</p>
 <h2>Result</h2>
 <p>On 30 LiveCodeBench v6 AtCoder problems (medium and hard, stdin/stdout, hidden tests), Claude Code with Haiku solved {h['solved']}, Claude Code with Sonnet solved {so['solved']}, and throng's verified cost ladder solved {la['solved']}. Haiku cost ${h['cost_usd_per_task']:.4f} per task against Sonnet's ${so['cost_usd_per_task']:.4f}. Sonnet said "done" with a wrong answer {so['false_done']} times out of 30; Haiku {h['false_done']} time.</p>
 {table(["Arm", "Solved", "95% Wilson", "False done", "$ per task", "$ per solved", "p50 s", "Tokens per task"], rowsS, num=(1, 3, 4, 5, 6, 7))}
