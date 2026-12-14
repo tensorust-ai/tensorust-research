@@ -1,0 +1,180 @@
+{
+ "meta": {
+  "suite": "lcb-v6-atcoder",
+  "suite_hash": "9abc2ade0d1ce6cd2033ffade9e80daaabdf8a801b1d928c5606f668f8c44fbe",
+  "throng_version": "0.5.0",
+  "budget_usd_per_task": 3.0,
+  "session_timeout_s": 1200,
+  "parallel": 3,
+  "run_ids": {
+   "lcb-1214b-haiku": "1797249689-313a44",
+   "lcb-1214b-sonnet": "1797249689-7636f3",
+   "lcb-1214b-ladder": "1797249689-474844",
+   "lcb-1214b-ladderstress": "1797252068-1a3d9a"
+  },
+  "tasks": [
+   "abc387_c",
+   "abc388_c",
+   "abc388_d",
+   "abc388_e",
+   "abc388_f",
+   "abc389_e",
+   "abc389_g",
+   "abc390_d",
+   "abc390_e",
+   "abc391_e",
+   "abc391_f",
+   "abc392_c",
+   "abc394_c",
+   "abc394_d",
+   "abc397_b",
+   "abc397_d",
+   "abc399_e",
+   "abc400_d",
+   "abc400_g",
+   "arc190_d",
+   "arc191_a",
+   "arc192_d",
+   "arc193_b",
+   "arc194_a",
+   "arc194_c",
+   "arc194_d",
+   "arc195_a",
+   "arc195_b",
+   "arc196_b",
+   "arc196_d"
+  ]
+ },
+ "summary": [
+  {
+   "run": "lcb-1214b-haiku",
+   "arm": "Claude Code + Haiku, single agent",
+   "models": [
+    "claude-code/haiku"
+   ],
+   "n": 30,
+   "solved": 29,
+   "pass_rate": 0.9667,
+   "wilson95": [
+    0.833,
+    0.994
+   ],
+   "answered": 30,
+   "false_done": 1,
+   "cost_usd_total": 0.2605,
+   "cost_usd_per_task": 0.00868,
+   "cost_usd_per_solved": 0.00898,
+   "latency_p50_s": 40.3,
+   "tokens_per_task": 82977
+  },
+  {
+   "run": "lcb-1214b-sonnet",
+   "arm": "Claude Code + Sonnet, single agent",
+   "models": [
+    "claude-code/sonnet"
+   ],
+   "n": 30,
+   "solved": 24,
+   "pass_rate": 0.8,
+   "wilson95": [
+    0.627,
+    0.905
+   ],
+   "answered": 30,
+   "false_done": 6,
+   "cost_usd_total": 0.9611,
+   "cost_usd_per_task": 0.03204,
+   "cost_usd_per_solved": 0.04005,
+   "latency_p50_s": 13.0,
+   "tokens_per_task": 23017
+  },
+  {
+   "run": "lcb-1214b-ladder",
+   "arm": "throng ladder (Haiku first, Sonnet on a failed public test)",
+   "models": [
+    "claude-code/haiku",
+    "claude-code/sonnet"
+   ],
+   "n": 30,
+   "solved": 26,
+   "pass_rate": 0.8667,
+   "wilson95": [
+    0.703,
+    0.947
+   ],
+   "answered": 30,
+   "false_done": 4,
+   "cost_usd_total": 0.2578,
+   "cost_usd_per_task": 0.00859,
+   "cost_usd_per_solved": 0.00992,
+   "latency_p50_s": 36.0,
+   "tokens_per_task": 88914
+  },
+  {
+   "run": "lcb-1214b-ladderstress",
+   "arm": "throng ladder-stress (ladder + brute-force cross-check)",
+   "models": [
+    "claude-code/haiku",
+    "claude-code/sonnet"
+   ],
+   "n": 30,
+   "solved": 26,
+   "pass_rate": 0.8667,
+   "wilson95": [
+    0.703,
+    0.947
+   ],
+   "answered": 30,
+   "false_done": 4,
+   "cost_usd_total": 0.3111,
+   "cost_usd_per_task": 0.01037,
+   "cost_usd_per_solved": 0.01196,
+   "latency_p50_s": 63.2,
+   "tokens_per_task": 123759
+  }
+ ],
+ "paired": [
+  {
+   "a": "Claude Code + Haiku, single agent",
+   "b": "Claude Code + Sonnet, single agent",
+   "a_only": 5,
+   "b_only": 0,
+   "sign_test_p": 0.062
+  },
+  {
+   "a": "Claude Code + Haiku, single agent",
+   "b": "throng ladder (Haiku first, Sonnet on a failed public test)",
+   "a_only": 3,
+   "b_only": 0,
+   "sign_test_p": 0.25
+  },
+  {
+   "a": "Claude Code + Haiku, single agent",
+   "b": "throng ladder-stress (ladder + brute-force cross-check)",
+   "a_only": 3,
+   "b_only": 0,
+   "sign_test_p": 0.25
+  },
+  {
+   "a": "Claude Code + Sonnet, single agent",
+   "b": "throng ladder (Haiku first, Sonnet on a failed public test)",
+   "a_only": 0,
+   "b_only": 2,
+   "sign_test_p": 0.5
+  },
+  {
+   "a": "Claude Code + Sonnet, single agent",
+   "b": "throng ladder-stress (ladder + brute-force cross-check)",
+   "a_only": 1,
+   "b_only": 3,
+   "sign_test_p": 0.625
+  },
+  {
+   "a": "throng ladder (Haiku first, Sonnet on a failed public test)",
+   "b": "throng ladder-stress (ladder + brute-force cross-check)",
+   "a_only": 1,
+   "b_only": 1,
+   "sign_test_p": 1.0
+  }
+ ]
+}

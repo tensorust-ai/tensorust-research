@@ -1,0 +1,116 @@
+{
+ "title": "Companies covered through ownership under the OFAC 50 Percent Rule and the BIS Affiliates Rule: aggregate statistics",
+ "as_of_release": "data-2026-12-14",
+ "graph": {
+  "entities": 953,
+  "ownership_links": 679,
+  "links_with_stated_share": 147,
+  "links_without_stated_share": 532,
+  "listed_entities": 416,
+  "listed_entities_by_list": {
+   "US_DOD_1260H": 185,
+   "NS-CMIC": 37,
+   "US_BIOSECURE": 10,
+   "US_DHS_UFLPA": 190,
+   "EL": 6,
+   "US_FAR_889": 5,
+   "US_FCC_COVERED": 13,
+   "SDN": 33
+  },
+  "links_by_evidence": {
+   "subsidiaries named in the list notice itself": 113,
+   "subsidiary lists filed by the listed parent with a securities regulator": 385,
+   "public legal-entity ownership registry records": 172,
+   "federal award recipient parentage": 9
+  }
+ },
+ "rules": {
+  "ofac-50": {
+   "covered_not_listed": 30,
+   "possibly_covered_share_not_stated": 44,
+   "under_50": 1,
+   "control_only": 0,
+   "listed_seeds": 33,
+   "chain_depth": {
+    "possibly at depth 1": 44,
+    "covered at depth 1": 29,
+    "covered at depth 2": 1
+   },
+   "covered_by_root_list": {
+    "SDN": 30,
+    "EL": 5
+   },
+   "possibly_by_root_list": {
+    "SDN": 44,
+    "EL": 6
+   },
+   "covered_by_jurisdiction_top": {
+    "RU": 25,
+    "NL": 2,
+    "IN": 1,
+    "FR": 1,
+    "DE": 1
+   }
+  },
+  "bis-affiliates": {
+   "covered_not_listed": 30,
+   "possibly_covered_share_not_stated": 59,
+   "under_50": 1,
+   "control_only": 0,
+   "listed_seeds": 36,
+   "chain_depth": {
+    "possibly at depth 1": 59,
+    "covered at depth 1": 29,
+    "covered at depth 2": 1
+   },
+   "covered_by_root_list": {
+    "SDN": 30,
+    "EL": 5
+   },
+   "possibly_by_root_list": {
+    "US_DOD_1260H": 15,
+    "NS-CMIC": 13,
+    "EL": 21,
+    "US_FAR_889": 1,
+    "US_FCC_COVERED": 1,
+    "SDN": 44
+   },
+   "covered_by_jurisdiction_top": {
+    "RU": 25,
+    "NL": 2,
+    "IN": 1,
+    "FR": 1,
+    "DE": 1
+   }
+  },
+  "any-list-50": {
+   "covered_not_listed": 136,
+   "possibly_covered_share_not_stated": 365,
+   "under_50": 2,
+   "control_only": 3,
+   "listed_seeds": 416,
+   "chain_depth": {
+    "possibly at depth 1": 365,
+    "covered at depth 1": 134,
+    "covered at depth 2": 2
+   },
+   "covered_by_root_list": {
+    "US_DOD_1260H": 106,
+    "SDN": 30,
+    "EL": 5,
+    "NS-CMIC": 104
+   },
+   "possibly_by_root_list": {
+    "US_DOD_1260H": 318,
+    "NS-CMIC": 35,
+    "US_FAR_889": 5,
+    "US_FCC_COVERED": 5,
+    "EL": 9,
+    "SDN": 44,
+    "US_BIOSECURE": 2,
+    "US_DHS_UFLPA": 1
+   },
+   "covered_by_jurisdiction_top": null
+  }
+ }
+}
