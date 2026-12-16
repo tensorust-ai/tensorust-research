@@ -22,7 +22,8 @@ def bars(rows, color, unit="Entities"):
 def page(path, title, desc, body, ld):
     p = ROOT / "public" / path; p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
-<meta name="description" content="{e(desc)}"><link rel="canonical" href="https://research.tensorust.com/{path.replace('index.html','')}"><script type="application/ld+json">{json.dumps(ld)}</script><style>{CSS}</style></head>
+<meta name="description" content="{e(desc)}"><link rel="canonical" href="https://research.tensorust.com/{path.replace('index.html','')}">
+<meta property="og:type" content="article"><meta property="og:url" content="https://research.tensorust.com/{path.replace('index.html','')}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://research.tensorust.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="https://research.tensorust.com/og.png"><script type="application/ld+json">{json.dumps(ld)}</script><style>{CSS}</style></head>
 <body><main><p class="mut" style="font-family:system-ui"><a href="/">Tensorust Research</a></p>{body}<p class="mut" style="margin-top:48px;font:13px system-ui">Tensorust LLC. Text and figures CC BY 4.0.</p></main></body></html>""", encoding="utf-8")
 
 g = A["graph"]; R = A["rules"]; o, b, a = R["ofac-50"], R["bis-affiliates"], R["any-list-50"]
@@ -118,5 +119,8 @@ for f in ("summary.json", "results.jsonl"): shutil.copy(ROOT / "throng-lcb" / f,
 # ---- home, sitemap, robots ----
 items = [("sanctions-ownership/", title, desc), ("throng-lcb/", TT, TD), ("https://prices.tensorust.com/index", "LLM Price Index: API price per million tokens by capability tier", "Monthly matched-model index of LLM API prices, with open data on Hugging Face, Kaggle and GitHub.")]
 page("index.html", "Tensorust Research", "Research notes, benchmarks and open datasets from Tensorust.", "<h1>Tensorust Research</h1>" + "".join(f'<h2><a href="{u}">{e(t)}</a></h2><p>{e(d)}</p>' for u, t, d in items), {"@context": "https://schema.org", "@type": "WebSite", "name": "Tensorust Research", "url": "https://research.tensorust.com/"})
+# Dec 16 2026: the home page is the identity page in home.html (headline, proof strip, story angles); og.png is its 1200x630 card.
+if (ROOT / "home.html").exists(): (ROOT / "public" / "index.html").write_text((ROOT / "home.html").read_text(encoding="utf-8"), encoding="utf-8")
+shutil.copy(ROOT / "og.png", ROOT / "public" / "og.png")
 (ROOT / "public" / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://research.tensorust.com/{p}</loc><lastmod>2026-12-14</lastmod></url>" for p in ("", "sanctions-ownership/", "throng-lcb/")) + "</urlset>\n", encoding="utf-8")
 (ROOT / "public" / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://research.tensorust.com/sitemap.xml\n", encoding="utf-8")
